@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Kids Calculator 🌈</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #64b3f4 50%, #f093fb 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', cursive;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated clouds */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.7;
+            animation: float-cloud 20s infinite ease-in-out;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 20%;
+            left: -100px;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 10px;
+        }
+
+        .cloud2 {
+            width: 80px;
+            height: 35px;
+            top: 60%;
+            left: -80px;
+            animation-delay: 10s;
+        }
+
+        .cloud2::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 50px;
+            height: 35px;
+            top: -10px;
+            right: 15px;
+        }
+
+        @keyframes float-cloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Rainbow animation */
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .calculator {
+            background: linear-gradient(145deg, #ffffff, #f0f0ff);
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.2),
+                0 10px 20px rgba(0, 0, 0, 0.1);
+            border: 5px solid #ffd700;
+            position: relative;
+            transform: scale(1.1);
+        }
+
+        /* Cute emoji decorations */
+        .calculator::before {
+            content: '⭐';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 40px;
+            animation: sparkle 2s infinite;
+        }
+
+        .calculator::after {
+            content: '🌟';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 40px;
+            animation: sparkle 2s infinite 0.5s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+
+        .display {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            color: #2d3436;
+            font-size: 3rem;
+            padding: 25px;
+            text-align: right;
+            margin-bottom: 20px;
+            border-radius: 25px;
+            min-height: 100px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            box-shadow: 
+                inset 0 4px 10px rgba(0, 0, 0, 0.1),
+                0 5px 15px rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            border: 3px solid #ff6b6b;
+            position: relative;
+            letter-spacing: 3px;
+        }
+
+        /* Happy face in display corner */
+        .display::after {
+            content: '😊';
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-50%); }
+            50% { transform: translateY(-60%); }
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            padding: 30px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 
+                0 8px 15px rgba(0, 0, 0, 0.2),
+                inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-5px) scale(1.1) rotate(-2deg);
+            box-shadow: 
+                0 12px 20px rgba(0, 0, 0, 0.3),
+                inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.95);
+            box-shadow: 
+                0 4px 8px rgba(0, 0, 0, 0.2),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        /* Number buttons - Rainbow colors */
+        button:nth-child(5) { background: linear-gradient(145deg, #ff6b6b, #ff5252); color: white; } /* 7 */
+        button:nth-child(6) { background: linear-gradient(145deg, #ffa502, #ff8c00); color: white; } /* 8 */
+        button:nth-child(7) { background: linear-gradient(145deg, #ffd93d, #ffcc00); color: #333; } /* 9 */
+        button:nth-child(9) { background: linear-gradient(145deg, #6bcf7f, #4caf50); color: white; } /* 4 */
+        button:nth-child(10) { background: linear-gradient(145deg, #4ecdc4, #3cbbb4); color: white; } /* 5 */
+        button:nth-child(11) { background: linear-gradient(145deg, #95e1d3, #7dd3c0); color: #333; } /* 6 */
+        button:nth-child(13) { background: linear-gradient(145deg, #a29bfe, #9b8ff3); color: white; } /* 1 */
+        button:nth-child(14) { background: linear-gradient(145deg, #ff7979, #ff6363); color: white; } /* 2 */
+        button:nth-child(15) { background: linear-gradient(145deg, #f8b500, #ffa000); color: white; } /* 3 */
+        button:nth-child(17) { background: linear-gradient(145deg, #30e3ca, #20d4b8); color: white; } /* 0 */
+        button:nth-child(16) { background: linear-gradient(145deg, #dfe6e9, #b2bec3); color: #333; } /* . */
+
+        .operator {
+            background: linear-gradient(145deg, #e17055, #d63031);
+            color: white;
+            font-size: 2rem;
+        }
+
+        .operator:hover {
+            background: linear-gradient(145deg, #ff7675, #e84343);
+            animation: wiggle 0.5s ease;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: translateY(-5px) scale(1.1) rotate(-2deg); }
+            25% { transform: translateY(-5px) scale(1.1) rotate(2deg); }
+            50% { transform: translateY(-5px) scale(1.1) rotate(-2deg); }
+            75% { transform: translateY(-5px) scale(1.1) rotate(2deg); }
+        }
+
+        .equals {
+            grid-column: span 2;
+            background: linear-gradient(145deg, #00d2d3, #00a8a9);
+            color: white;
+            font-size: 2.5rem;
+            animation: pulse-gentle 2s infinite;
+        }
+
+        @keyframes pulse-gentle {
+            0%, 100% { box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 210, 211, 0.4); }
+            50% { box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2), 0 0 30px rgba(0, 210, 211, 0.6); }
+        }
+
+        .equals:hover {
+            background: linear-gradient(145deg, #00e5e6, #00b9ba);
+        }
+
+        .clear {
+            background: linear-gradient(145deg, #f368e0, #ee5eb6);
+            color: white;
+        }
+
+        .clear:hover {
+            background: linear-gradient(145deg, #ff79c6, #ff5eb6);
+        }
+
+        .delete {
+            background: linear-gradient(145deg, #48dbfb, #0abde3);
+            color: white;
+        }
+
+        .delete:hover {
+            background: linear-gradient(145deg, #63e5ff, #1cc7f3);
+        }
+
+        .zero {
+            grid-column: span 2;
+        }
+
+        /* Fun animations for successful calculations */
+        @keyframes celebrate {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(5deg); }
+            50% { transform: scale(1) rotate(-5deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .celebrate {
+            animation: celebrate 0.5s ease;
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: #ff6b6b;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Fun sound button */
+        .sound-toggle {
+            position: absolute;
+            top: -60px;
+            right: 50%;
+            transform: translateX(50%);
+            background: linear-gradient(145deg, #ffd93d, #ffcc00);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .sound-toggle:hover {
+            transform: translateX(50%) scale(1.1) rotate(20deg);
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 500px) {
+            .calculator {
+                padding: 20px;
+                transform: scale(1);
+            }
+            
+            button {
+                padding: 20px;
+                font-size: 1.4rem;
+            }
+            
+            .display {
+                font-size: 2.5rem;
+                padding: 20px;
+                min-height: 80px;
+            }
+
+            .buttons {
+                gap: 10px;
+            }
+
+            .operator {
+                font-size: 1.6rem;
+            }
+
+            .equals {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    
+    <div class="calculator" id="calculator">
+        <button class="sound-toggle" onclick="toggleSound()" id="soundBtn">🔊</button>
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="appendToDisplay('/')" class="operator">÷</button>
+            <button onclick="appendToDisplay('*')" class="operator">×</button>
+            <button class="delete" onclick="deleteLast()">←</button>
+            
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button onclick="appendToDisplay('-')" class="operator">−</button>
+            
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button onclick="appendToDisplay('+')" class="operator">+</button>
+            
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            
+            <button onclick="appendToDisplay('0')" class="zero">0</button>
+            <button onclick="calculate()" class="equals">=</button>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let currentInput = '0';
+        let shouldResetDisplay = false;
+        let soundEnabled = true;
+
+        // Create audio context for sounds
+        let audioContext = null;
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(frequency, duration) {
+            if (!soundEnabled) return;
+            
+            initAudio();
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                playSound(523, 0.1); // Play a C note when enabling sound
+            }
+        }
+
+        function updateDisplay() {
+            display.textContent = currentInput;
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            shouldResetDisplay = false;
+            updateDisplay();
+            playSound(392, 0.2); // G note
+            
+            // Add visual feedback
+            document.getElementById('calculator').classList.add('celebrate');
+            setTimeout(() => {
+                document.getElementById('calculator').classList.remove('celebrate');
+            }, 500);
+        }
+
+        function appendToDisplay(value) {
+            if (shouldResetDisplay) {
+                currentInput = '0';
+                shouldResetDisplay = false;
+            }
+
+            // Play different sounds for different buttons
+            if (['+', '-', '*', '/'].includes(value)) {
+                playSound(440, 0.1); // A note for operators
+            } else {
+                playSound(523 + parseInt(value || 0) * 30, 0.1); // Different notes for numbers
+            }
+
+            // Handle operators
+            if (['+', '-', '*', '/'].includes(value)) {
+                const lastChar = currentInput[currentInput.length - 1];
+                if (['+', '-', '*', '/'].includes(lastChar)) {
+                    currentInput = currentInput.slice(0, -1);
+                }
+                currentInput += value;
+            } 
+            // Handle numbers and decimal point
+            else {
+                if (currentInput === '0' && value !== '.') {
+                    currentInput = value;
+                } else if (value === '.') {
+                    const parts = currentInput.split(/[\+\-\*\/]/);
+                    const currentNumber = parts[parts.length - 1];
+                    if (!currentNumber.includes('.')) {
+                        currentInput += value;
+                    }
+                } else {
+                    currentInput += value;
+                }
+            }
+
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            playSound(330, 0.1); // E note
+            updateDisplay();
+        }
+
+        function calculate() {
+            try {
+                let expression = currentInput;
+                const lastChar = expression[expression.length - 1];
+                if (['+', '-', '*', '/'].includes(lastChar)) {
+                    expression = expression.slice(0, -1);
+                }
+
+                const result = Function('"use strict"; return (' + expression + ')')();
+                
+                if (isFinite(result)) {
+                    currentInput = parseFloat(result.toPrecision(12)).toString();
+                    
+                    // Success celebration!
+                    playSuccessSound();
+                    createConfetti();
+                    
+                    // Make calculator do a happy dance
+                    document.getElementById('calculator').classList.add('celebrate');
+                    setTimeout(() => {
+                        document.getElementById('calculator').classList.remove('celebrate');
+                    }, 500);
+                } else {
+                    currentInput = 'Error';
+                    playSound(200, 0.3); // Low error sound
+                }
+                
+                shouldResetDisplay = true;
+            } catch (error) {
+                currentInput = 'Error';
+                shouldResetDisplay = true;
+                playSound(200, 0.3); // Low error sound
+            }
+            updateDisplay();
+        }
+
+        function playSuccessSound() {
+            if (!soundEnabled) return;
+            
+            // Play a happy little melody
+            setTimeout(() => playSound(523, 0.1), 0);    // C
+            setTimeout(() => playSound(659, 0.1), 100);  // E
+            setTimeout(() => playSound(784, 0.1), 200);  // G
+            setTimeout(() => playSound(1047, 0.2), 300); // High C
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffd93d', '#6bcf7f', '#a29bfe', '#ff7979', '#30e3ca'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', function(event) {
+            if (event.key >= '0' && event.key <= '9') {
+                appendToDisplay(event.key);
+            } else if (event.key === '.') {
+                appendToDisplay('.');
+            } else if (event.key === '+' || event.key === '-' || event.key === '*' || event.key === '/') {
+                appendToDisplay(event.key);
+            } else if (event.key === 'Enter' || event.key === '=') {
+                calculate();
+            } else if (event.key === 'Escape' || event.key === 'c' || event.key === 'C') {
+                clearDisplay();
+            } else if (event.key === 'Backspace') {
+                deleteLast();
+            }
+        });
+
+        // Add bounce animation to buttons on click
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.animation = 'bounce 0.3s ease';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
